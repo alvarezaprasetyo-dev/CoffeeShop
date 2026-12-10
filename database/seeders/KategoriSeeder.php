@@ -4,23 +4,51 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\Kategori;
+use Illuminate\Support\Facades\DB;
 
 class KategoriSeeder extends Seeder
 {
     public function run(): void
     {
-        $kategoris = [
-            'Coffee',
-            'Non Coffee',
-            'Snack',
-        ];
+        DB::transaction(function () {
 
-        foreach ($kategoris as $namaKategori) {
+            $dataKategori = [
+                'Beverages' => [
+                    'Coffee',
+                    'Matcha',
+                    'Non Coffee',
+                ],
 
-            Kategori::firstOrCreate([
-                'nama' => $namaKategori,
-            ]);
+                'Pastry' => [
+                    'Cookies',
+                    'Croissant',
+                    'Cheesecake',
+                ],
 
-        }
+                'Food' => [
+                    'Rice Bowl',
+                    'Pasta',
+                    'Snack',
+                ],
+            ];
+
+            foreach ($dataKategori as $namaUtama => $subkategoris) {
+
+                $kategoriUtama = Kategori::updateOrCreate(
+                    ['nama' => $namaUtama],
+                    ['parent_id' => null]
+                );
+
+                foreach ($subkategoris as $namaSubkategori) {
+
+                    Kategori::updateOrCreate(
+                        ['nama' => $namaSubkategori],
+                        ['parent_id' => $kategoriUtama->id]
+                    );
+
+                }
+            }
+
+        });
     }
 }

@@ -13,8 +13,22 @@ class Kategori extends Model
 
     protected $fillable = [
         'nama',
+        'parent_id',
     ];
 
+    // Relasi kategori utama
+    public function parent()
+    {
+        return $this->belongsTo(Kategori::class, 'parent_id');
+    }
+
+    // Relasi subkategori
+    public function children()
+    {
+        return $this->hasMany(Kategori::class, 'parent_id');
+    }
+
+    // Relasi produk
     public function produks()
     {
         return $this->hasMany(Produk::class);
