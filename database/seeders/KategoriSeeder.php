@@ -18,7 +18,7 @@ class KategoriSeeder extends Seeder
         foreach ($kategoris as $namaKategori) {
 
             Kategori::firstOrCreate([
-                'nama_kategori' => $namaKategori,
+                'nama' => $namaKategori,
             ]);
 
         }

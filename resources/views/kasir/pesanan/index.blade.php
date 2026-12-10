@@ -41,7 +41,7 @@
             <div class="card bg-primary text-white shadow-sm">
                 <div class="card-body">
                     <h6>Total Pesanan Dibayar</h6>
-                    <h2>{{ $pesanans->count() }}</h2>
+                    <h2>{{ $totalPesanan }}</h2>
                 </div>
             </div>
         </div>
@@ -51,7 +51,7 @@
                 <div class="card-body">
                     <h6>Pesanan Diproses</h6>
                     <h2>
-                        {{ $pesanans->where('status', 'diproses')->count() }}
+                        {{ $pesananDiproses }}
                     </h2>
                 </div>
             </div>
@@ -62,7 +62,7 @@
                 <div class="card-body">
                     <h6>Pesanan Selesai</h6>
                     <h2>
-                        {{ $pesanans->where('status', 'selesai')->count() }}
+                        {{ $pesananSelesai }}
                     </h2>
                 </div>
             </div>
@@ -80,11 +80,51 @@
         </div>
 
         <div class="card-body">
+            {{-- PENCARIAN DAN FILTER PESANAN --}}
+            <form action="{{ route('kasir.pesanan.index') }}"
+                method="GET"
+                class="row g-2 mb-3">
+
+                <div class="col-md-6">
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Cari kode pesanan atau nama pelanggan..."
+                        value="{{ request('search') }}"
+                    >
+                </div>
+
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="">Semua Status</option>
+
+                        <option value="diproses"
+                            {{ request('status') === 'diproses' ? 'selected' : '' }}>
+                            Diproses
+                        </option>
+
+                        <option value="selesai"
+                            {{ request('status') === 'selesai' ? 'selected' : '' }}>
+                            Selesai
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">
+                        Cari
+                    </button>
+
+                    <a href="{{ route('kasir.pesanan.index') }}"
+                    class="btn btn-secondary">
+                        Reset
+                    </a>
+                </div>
+            </form>
 
             <div class="table-responsive">
-
                 <table class="table table-bordered table-hover align-middle">
-
                     <thead class="table-dark">
                         <tr>
                             <th>No</th>
@@ -105,7 +145,7 @@
 
                         <tr>
 
-                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $pesanans->firstItem() + $loop->index }}</td>
 
                             <td>
                                 <strong>
@@ -217,6 +257,10 @@
 
                 </table>
 
+            </div>
+
+            <div class="mt-3">
+                {{ $pesanans->links() }}
             </div>
 
         </div>

@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Pesanan;
 use App\Models\Pembayaran;
 use App\Models\Produk;
+use App\Models\DetailPesanan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class ManajerController extends Controller
@@ -124,65 +124,20 @@ class ManajerController extends Controller
         // PRODUK TERLARIS BERDASARKAN PERIODE
         // ==========================================
 
-        $produkTerlaris = DB::table('detail_pesanans')
-
-            ->join(
-                'produks',
-                'detail_pesanans.produk_id',
-                '=',
-                'produks.id'
-            )
-
-            ->whereExists(function ($query) use ($awal, $akhir) {
-
-                $query->selectRaw('1')
-                    ->from('pembayarans')
-                    ->whereColumn(
-                        'pembayarans.pesanan_id',
-                        'detail_pesanans.pesanan_id'
-                    )
-                    ->where('pembayarans.status', 'paid')
-                    ->whereBetween(
-                        'pembayarans.waktu_bayar',
-                        [$awal, $akhir]
-                    );
-            })
-
-            ->select(
-                'produks.id',
-                'produks.nama',
-                DB::raw(
-                    'SUM(detail_pesanans.jumlah) as total_terjual'
-                )
-            )
-
-            ->groupBy('produks.id', 'produks.nama')
-            ->orderByDesc('total_terjual')
-            ->limit(5)
-            ->get();
+        $produkTerlaris = DetailPesanan::produkTerlaris(
+                                $awal,
+                                $akhir,
+                                5
+                            );
 
         // ==========================================
         // TOTAL PRODUK TERJUAL
         // ==========================================
 
-        $totalProdukTerjual = DB::table('detail_pesanans')
-
-            ->whereExists(function ($query) use ($awal, $akhir) {
-
-                $query->selectRaw('1')
-                    ->from('pembayarans')
-                    ->whereColumn(
-                        'pembayarans.pesanan_id',
-                        'detail_pesanans.pesanan_id'
-                    )
-                    ->where('pembayarans.status', 'paid')
-                    ->whereBetween(
-                        'pembayarans.waktu_bayar',
-                        [$awal, $akhir]
-                    );
-            })
-
-            ->sum('detail_pesanans.jumlah');
+        $totalProdukTerjual = DetailPesanan::totalProdukTerjual(
+                                    $awal,
+                                    $akhir
+                                );
 
         // ==========================================
         // TRANSAKSI TERBARU
@@ -206,22 +161,10 @@ class ManajerController extends Controller
         // GRAFIK PENDAPATAN BULANAN
         // ==========================================
 
-        $pendapatanPerBulan = (clone $pembayaranQuery)
-
-            ->selectRaw(
-                "DATE_FORMAT(waktu_bayar, '%Y-%m') as bulan"
-            )
-
-            ->selectRaw('SUM(jumlah) as pendapatan')
-
-            ->groupByRaw(
-                "DATE_FORMAT(waktu_bayar, '%Y-%m')"
-            )
-
-            ->orderBy('bulan', 'asc')
-
-            ->pluck('pendapatan', 'bulan');
-
+        $pendapatanPerBulan = Pembayaran::pendapatanPerBulan(
+                                    $awal,
+                                    $akhir
+                                );
         $labelGrafik = [];
         $dataGrafik = [];
 
@@ -242,7 +185,6 @@ class ManajerController extends Controller
 
             $bulanAktif->addMonth();
         }
-
         // ==========================================
         // GRAFIK PRODUK TERLARIS
         // ==========================================

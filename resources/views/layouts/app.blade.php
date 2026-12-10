@@ -3,10 +3,8 @@
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Coffee Shop')</title>
@@ -19,70 +17,183 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
           rel="stylesheet">
 
+    {{-- GOOGLE FONT --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    {{-- COFFEE SHOP UI --}}
+    <link rel="stylesheet"
+          href="{{ asset('css/ui-coffee.css') }}">
+
     <style>
 
-        body {
-            background-color: #f4f5f7;
-            font-family: Arial, sans-serif;
+        :root {
+            --cream: #F1DAAE;
+            --tan: #D9B9A0;
+            --copper: #A05135;
+            --espresso: #422718;
+            --background: #FFFCF8;
         }
 
-        .navbar {
-            min-height: 60px;
+        body {
+            margin: 0;
+            background-color: #f4f5f7;
+            font-family: 'Poppins', Arial, sans-serif;
         }
+
+        /* ==========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            min-height: 65px;
+            background: var(--espresso) !important;
+            padding: 8px 25px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white !important;
+            font-size: 21px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: var(--background);
+            padding: 3px;
+        }
+
+        /* ==========================
+           APP WRAPPER
+        ========================== */
 
         .app-wrapper {
             display: flex;
-            min-height: calc(100vh - 60px);
+            min-height: calc(100vh - 65px);
         }
+
+        /* ==========================
+           SIDEBAR
+        ========================== */
 
         .sidebar {
             width: 250px;
             flex-shrink: 0;
-            background: #ffffff;
-            border-right: 1px solid #dee2e6;
-            padding: 20px 15px;
+            background: var(--background);
+            border-right: 1px solid #eadbca;
+            padding: 15px;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 15px 10px 25px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eadbca;
+        }
+
+        .sidebar-logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #fff8ed;
+            padding: 5px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-brand h5 {
+            color: var(--espresso);
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sidebar-brand small {
+            color: #98745c;
+            font-size: 11px;
+            margin-top: 5px;
         }
 
         .sidebar-title {
             font-size: 13px;
-            font-weight: bold;
-            color: #6c757d;
-            margin-bottom: 20px;
+            font-weight: 700;
+            color: #98745c;
+            margin-bottom: 18px;
+            padding-left: 5px;
         }
 
         .sidebar .nav-link {
             display: flex;
             align-items: center;
             gap: 12px;
-            color: #343a40;
-            padding: 12px 15px;
-            margin-bottom: 6px;
-            border-radius: 8px;
+            color: var(--espresso);
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            border-radius: 9px;
             text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
             transition: 0.2s;
         }
 
         .sidebar .nav-link:hover {
-            background: #f0e6dd;
-            color: #6f4e37;
+            background: #f1e4d4;
+            color: var(--copper);
         }
 
         .sidebar .nav-link.active {
-            background: #6f4e37;
+            background: var(--espresso);
             color: white;
         }
 
         .sidebar .nav-link i {
-            font-size: 18px;
+            font-size: 19px;
         }
+
+        /* ==========================
+           MAIN CONTENT
+        ========================== */
 
         .main-content {
             flex: 1;
             min-width: 0;
-            padding: 20px;
+            padding: 25px;
         }
 
+        /* ==========================
+           RESPONSIVE
+        ========================== */
+
         @media (max-width: 768px) {
+
+            .navbar {
+                padding: 8px 12px;
+            }
+
+            .navbar-brand {
+                font-size: 17px;
+            }
+
+            .navbar-logo {
+                width: 38px;
+                height: 38px;
+            }
 
             .app-wrapper {
                 flex-direction: column;
@@ -91,14 +202,37 @@
             .sidebar {
                 width: 100%;
                 border-right: none;
-                border-bottom: 1px solid #dee2e6;
+                border-bottom: 1px solid #eadbca;
+                padding: 12px;
+            }
+
+            .sidebar-brand {
+                padding: 10px;
+                margin-bottom: 12px;
+            }
+
+            .sidebar-logo {
+                width: 65px;
+                height: 65px;
+            }
+
+            .sidebar-title {
+                margin-bottom: 10px;
+            }
+
+            .sidebar .nav-link {
+                padding: 10px 12px;
             }
 
             .main-content {
-                padding: 10px;
+                padding: 15px 10px;
             }
 
         }
+
+        /* ==========================
+           PRINT
+        ========================== */
 
         @media print {
 
@@ -136,13 +270,15 @@
      NAVBAR
 ========================================== --}}
 
-<nav class="navbar navbar-dark bg-dark px-4">
+<nav class="navbar navbar-dark px-4">
 
     <span class="navbar-brand mb-0">
 
-        <i class="bi bi-cup-hot-fill me-2"></i>
+        <img src="{{ asset('image/brand/logo-coffee.png') }}"
+             alt="Logo Coffee Shop"
+             class="navbar-logo">
 
-        Coffee Shop
+        <span>Coffee Shop</span>
 
     </span>
 
@@ -180,6 +316,10 @@
 </nav>
 
 
+{{-- ==========================================
+     APP WRAPPER
+========================================== --}}
+
 <div class="app-wrapper">
 
     @auth
@@ -190,11 +330,26 @@
 
         <aside class="sidebar">
 
+            {{-- LOGO UTAMA --}}
+            <div class="sidebar-brand">
+
+                <img src="{{ asset('image/brand/logo-coffee.png') }}"
+                     alt="Logo Coffee Shop"
+                     class="sidebar-logo">
+
+                <h5>Coffee Shop</h5>
+
+                <small>Kelompok 4</small>
+
+            </div>
+
+
             <div class="sidebar-title">
 
                 MENU {{ strtoupper($role) }}
 
             </div>
+
 
             <nav class="nav flex-column">
 
@@ -332,7 +487,7 @@
                     @if(\Illuminate\Support\Facades\Route::has('manajer.riwayat'))
 
                         <a href="{{ route('manajer.riwayat') }}"
-                           class="nav-link {{ request()->routeIs('manajer.riwayat*') ? 'active' : '' }}">
+                           class="nav-link {{ request()->routeIs('manajer.riwayat') ? 'active' : '' }}">
 
                             <i class="bi bi-clock-history"></i>
 

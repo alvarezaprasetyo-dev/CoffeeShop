@@ -22,6 +22,8 @@ use App\Http\Controllers\ManajerController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PrediksiController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\KasirDashboardController;
 
 
 // ==========================================
@@ -162,22 +164,10 @@ Route::middleware(['auth', 'role:admin'])
         // DASHBOARD ADMIN
         // ==================================
 
-        Route::get('/dashboard', function () {
-
-            // Mengambil produk dengan stok menipis
-
-            $stokMenipis = Produk::whereColumn(
-                'stok',
-                '<=',
-                'stok_minimum'
-            )->get();
-
-            return view('dashboard.admin', compact(
-                'stokMenipis'
-            ));
-
-        })->name('dashboard');
-
+        Route::get('/dashboard', [
+            AdminDashboardController::class,
+            'index'
+        ])->name('dashboard');
 
         // ==================================
         // CRUD KATEGORI
@@ -235,64 +225,10 @@ Route::middleware(['auth', 'role:kasir'])
         // DASHBOARD KASIR
         // ==================================
 
-        Route::get('/dashboard', function () {
-
-            // Mengambil seluruh pesanan yang sudah dibayar
-
-            $pesanans = Pesanan::with([
-                'meja',
-                'pembayaran'
-            ])
-            ->whereHas('pembayaran', function ($query) {
-
-                $query->where('status', 'paid');
-
-            })
-            ->latest()
-            ->get();
-
-
-            // Total pesanan dibayar
-
-            $totalPesanan = $pesanans->count();
-
-
-            // Total pesanan diproses
-
-            $pesananDiproses = $pesanans
-                ->where('status', 'diproses')
-                ->count();
-
-
-            // Total pesanan selesai
-
-            $pesananSelesai = $pesanans
-                ->where('status', 'selesai')
-                ->count();
-
-
-            // Total pembayaran
-
-            $totalPendapatan = $pesanans->sum('total');
-
-
-            // Lima pesanan terbaru
-
-            $pesananTerbaru = $pesanans->take(5);
-
-
-            return view('dashboard.kasir', compact(
-
-                'totalPesanan',
-                'pesananDiproses',
-                'pesananSelesai',
-                'totalPendapatan',
-                'pesananTerbaru'
-
-            ));
-
-        })->name('dashboard');
-
+        Route::get('/dashboard', [
+            KasirDashboardController::class,
+            'index'
+        ])->name('dashboard');
 
         // ==================================
         // KELOLA PESANAN

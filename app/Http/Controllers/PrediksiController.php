@@ -53,23 +53,10 @@ class PrediksiController extends Controller
         // AMBIL DATA PENDAPATAN BULANAN
         // ==========================================
 
-        $pendapatanBulanan = Pembayaran::where(
-            'status',
-            'paid'
-        )
-        ->whereBetween('waktu_bayar', [
-            $awal,
-            $akhir
-        ])
-        ->selectRaw(
-            "DATE_FORMAT(waktu_bayar, '%Y-%m') as bulan"
-        )
-        ->selectRaw('SUM(jumlah) as total')
-        ->groupByRaw(
-            "DATE_FORMAT(waktu_bayar, '%Y-%m')"
-        )
-        ->orderBy('bulan')
-        ->pluck('total', 'bulan');
+        $pendapatanBulanan = Pembayaran::pendapatanPerBulan(
+                                    $awal,
+                                    $akhir
+                                );
 
         // ==========================================
         // MENYIAPKAN DATA HISTORIS
@@ -255,15 +242,10 @@ class PrediksiController extends Controller
         // TOTAL DATA TRANSAKSI
         // ==========================================
 
-        $totalTransaksi = Pembayaran::where(
-            'status',
-            'paid'
-        )
-        ->whereBetween('waktu_bayar', [
-            $awal,
-            $akhir
-        ])
-        ->count();
+        $totalTransaksi = Pembayaran::totalTransaksiPeriode(
+                                $awal,
+                                $akhir
+                            );
 
         // ==========================================
         // KIRIM DATA KE VIEW

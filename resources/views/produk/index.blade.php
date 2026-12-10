@@ -3,7 +3,19 @@
 @section('title', 'Data Produk')
 
 @section('content')
+        @if(session('success'))
+            <div class="alert alert-success">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ session('success') }}
+            </div>
+        @endif
 
+        @if(session('error'))
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                {{ session('error') }}
+            </div>
+        @endif
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h3>Data Produk</h3>
 
@@ -56,7 +68,7 @@
 
                     @endif
                 </td>
-                
+
                 <td>
                     <a href="{{ route('admin.produk.edit', $produk->id) }}"
                        class="btn btn-warning btn-sm">Edit</a>

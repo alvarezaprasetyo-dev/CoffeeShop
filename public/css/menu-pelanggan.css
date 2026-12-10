@@ -1,0 +1,1129 @@
+/* ==========================================
+   COFFEE SHOP - CUSTOMER MENU DESIGN
+========================================== */
+
+:root {
+    --cream: #F1DAAE;
+    --tan: #D9B9A0;
+    --copper: #A05135;
+    --caramel: #A56734;
+    --espresso: #422718;
+
+    --menu-bg: #FFFCF8;
+    --menu-soft: #F8F1E9;
+    --menu-border: #E8D8CA;
+    --menu-muted: #806B5C;
+}
+
+/* ==========================================
+   GLOBAL
+========================================== */
+
+body.menu-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--menu-bg);
+    color: var(--espresso);
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.menu-page [hidden] {
+    display: none !important;
+}
+
+.menu-page button,
+.menu-page input {
+    font-family: inherit;
+}
+
+.menu-page button {
+    cursor: pointer;
+}
+
+.menu-page button:disabled {
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.menu-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--espresso);
+    color: #FFFFFF;
+    padding: 22px 24px 0;
+    box-shadow: 0 4px 15px rgba(66, 39, 24, 0.12);
+}
+
+.menu-header-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.menu-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.menu-brand h4 {
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 4px 0;
+}
+
+.menu-brand small {
+    color: var(--cream);
+    font-size: 12px;
+}
+
+.brand-symbol {
+    font-size: 35px;
+    color: var(--cream);
+}
+
+/* ==========================================
+   SEARCH BAR
+========================================== */
+
+.menu-search {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.menu-search input {
+    display: block;
+    width: 100%;
+    border: 1px solid transparent;
+    padding: 15px 48px 15px 18px;
+    border-radius: 16px;
+    background: var(--menu-bg);
+    color: var(--espresso);
+    font-size: 14px;
+    outline: none;
+}
+
+.menu-search input::placeholder {
+    color: #A18C7D;
+}
+
+.menu-search input:focus {
+    border-color: var(--tan);
+    box-shadow: 0 0 0 3px rgba(217, 185, 160, 0.25);
+}
+
+.menu-search i {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--copper);
+    font-size: 19px;
+    pointer-events: none;
+}
+
+/* ==========================================
+   KATEGORI UTAMA
+   BEVERAGES - PASTRY - FOOD
+========================================== */
+
+.main-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.main-category {
+    border: none;
+    border-bottom: 4px solid transparent;
+    background: transparent;
+    color: var(--tan);
+    padding: 16px 5px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: 0.2s ease;
+}
+
+.main-category:hover {
+    color: var(--cream);
+    background: rgba(241, 218, 174, 0.06);
+}
+
+.main-category.active {
+    color: var(--cream);
+    border-bottom-color: var(--cream);
+    background: rgba(241, 218, 174, 0.09);
+    border-radius: 12px 12px 0 0;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.menu-layout {
+    display: flex;
+    align-items: stretch;
+    max-width: 1200px;
+    min-height: 70vh;
+    margin: auto;
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================
+   SIDEBAR SUBKATEGORI
+========================================== */
+
+.menu-sidebar {
+    width: 150px;
+    flex-shrink: 0;
+    padding: 20px 10px;
+    background: var(--menu-soft);
+    border-right: 1px solid var(--menu-border);
+}
+
+.subcategory {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--menu-muted);
+    border-radius: 16px;
+    padding: 20px 5px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: 0.2s ease;
+}
+
+.subcategory i {
+    display: block;
+    font-size: 29px;
+    margin-bottom: 8px;
+    color: var(--caramel);
+}
+
+.subcategory:hover {
+    background: #F0E1D2;
+    color: var(--espresso);
+}
+
+.subcategory.active {
+    background: var(--cream);
+    color: var(--espresso);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(66, 39, 24, 0.06);
+}
+
+.subcategory.active i {
+    color: var(--copper);
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.menu-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+    background: var(--menu-bg);
+}
+
+.menu-section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 18px;
+}
+
+/* ==========================================
+   PRODUCT LIST
+========================================== */
+
+.menu-product {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--menu-border);
+}
+
+.menu-product:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================
+   FOTO PRODUK
+========================================== */
+
+.menu-product-image,
+.menu-product-placeholder {
+    display: block;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    border: 1px solid var(--menu-border);
+    background: var(--menu-soft);
+}
+
+.menu-product-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.menu-product-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: var(--caramel);
+    background: linear-gradient(
+        145deg,
+        #F8F1E9,
+        #F1DAAE
+    );
+}
+
+/* ==========================================
+   INFORMASI PRODUK
+========================================== */
+
+.menu-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.menu-product-name {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--espresso);
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.menu-product-category {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #F2E4D6;
+    color: var(--caramel);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.menu-product-description {
+    color: var(--menu-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.menu-product-stock {
+    color: var(--menu-muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.menu-product-stock .text-danger {
+    color: #AF493E !important;
+    font-weight: 600;
+}
+
+.menu-product-price {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--copper);
+    white-space: nowrap;
+}
+
+/* ==========================================
+   HARGA DAN TOMBOL TAMBAH
+========================================== */
+
+.menu-product-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.menu-add-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+}
+
+.menu-quantity {
+    width: 58px;
+    height: 44px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid var(--tan);
+    border-radius: 12px;
+    color: var(--espresso);
+    background: #FFFFFF;
+    font-size: 14px;
+}
+
+.menu-quantity:focus {
+    outline: 2px solid var(--tan);
+    outline-offset: 1px;
+}
+
+.menu-add-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 13px;
+    background: var(--copper);
+    color: #FFFFFF;
+    font-size: 23px;
+    transition: 0.2s ease;
+    box-shadow: 0 4px 10px rgba(160, 81, 53, 0.15);
+}
+
+.menu-add-btn:hover {
+    background: var(--espresso);
+}
+
+.menu-add-btn:active {
+    transform: scale(0.95);
+}
+
+.menu-add-btn:disabled {
+    background: #D9C8BA;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.menu-empty {
+    padding: 45px 15px;
+    text-align: center;
+    color: var(--menu-muted);
+}
+
+.menu-empty i {
+    font-size: 45px;
+    display: block;
+    color: var(--caramel);
+    margin-bottom: 14px;
+}
+
+.menu-empty h6 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--espresso);
+}
+
+.menu-empty p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   NOTIFIKASI
+========================================== */
+
+.menu-page .alert {
+    border-radius: 14px;
+    font-size: 13px;
+    padding: 14px 16px;
+}
+
+/* ==========================================
+   BOTTOM ORDER BAR
+========================================== */
+
+.order-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--espresso);
+    color: #FFFFFF;
+    z-index: 200;
+
+    padding: 16px 22px;
+    padding-bottom: calc(
+        16px + env(safe-area-inset-bottom, 0px)
+    );
+
+    box-shadow: 0 -5px 25px rgba(66, 39, 24, 0.18);
+}
+
+.order-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.order-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--cream);
+    color: var(--espresso);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.order-label {
+    font-size: 11px;
+    color: var(--tan);
+}
+
+.order-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cream);
+}
+
+.order-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    color: var(--espresso);
+    border-radius: 30px;
+    padding: 14px 35px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.order-button:hover {
+    background: var(--tan);
+    color: var(--espresso);
+}
+
+/* ==========================================
+   KEYBOARD FOCUS
+========================================== */
+
+.menu-add-btn:focus-visible,
+.main-category:focus-visible,
+.subcategory:focus-visible,
+.order-button:focus-visible {
+    outline: 3px solid var(--caramel);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE TABLET DAN HP
+========================================== */
+
+@media (max-width: 768px) {
+
+    .menu-header {
+        padding: 15px 16px 0;
+    }
+
+    .menu-brand {
+        margin-bottom: 15px;
+    }
+
+    .menu-brand h4 {
+        font-size: 19px;
+    }
+
+    .menu-brand small {
+        font-size: 11px;
+    }
+
+    .brand-symbol {
+        font-size: 29px;
+    }
+
+    .menu-search {
+        margin-bottom: 12px;
+    }
+
+    .menu-search input {
+        padding: 13px 42px 13px 15px;
+        font-size: 16px;
+    }
+
+    .main-categories {
+        gap: 5px;
+    }
+
+    .main-category {
+        font-size: 12px;
+        padding: 13px 2px;
+        letter-spacing: 0.3px;
+    }
+
+    .menu-sidebar {
+        width: 85px;
+        padding: 15px 5px;
+    }
+
+    .subcategory {
+        font-size: 11px;
+        padding: 17px 3px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+    }
+
+    .subcategory i {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .menu-content {
+        padding: 18px 12px;
+    }
+
+    .menu-section-title {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .menu-product {
+        gap: 12px;
+        padding: 22px 0;
+    }
+
+    .menu-product-image,
+    .menu-product-placeholder {
+        width: 95px;
+        height: 95px;
+        border-radius: 15px;
+    }
+
+    .menu-product-placeholder {
+        font-size: 32px;
+    }
+
+    .menu-product-name {
+        font-size: 14px;
+        line-height: 1.4;
+        margin-bottom: 5px;
+    }
+
+    .menu-product-category {
+        font-size: 9px;
+        padding: 3px 7px;
+        margin-bottom: 3px;
+    }
+
+    .menu-product-description {
+        font-size: 11px;
+        line-height: 1.5;
+        margin: 5px 0;
+    }
+
+    .menu-product-stock {
+        font-size: 10px;
+    }
+
+    .menu-product-price {
+        font-size: 14px;
+    }
+
+    .menu-product-action {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .menu-quantity {
+        width: 44px;
+        height: 42px;
+        font-size: 16px;
+    }
+
+    .menu-add-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        font-size: 20px;
+    }
+
+    .order-bar {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .order-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .order-button {
+        padding: 13px 24px;
+        font-size: 12px;
+    }
+
+    .order-title {
+        font-size: 13px;
+    }
+
+    .order-label {
+        font-size: 10px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE HP UKURAN KECIL
+========================================== */
+
+@media (max-width: 380px) {
+
+    .menu-sidebar {
+        width: 68px;
+    }
+
+    .subcategory {
+        font-size: 10px;
+    }
+
+    .subcategory i {
+        font-size: 22px;
+    }
+
+    .menu-content {
+        padding: 15px 8px;
+    }
+
+    .menu-product {
+        gap: 8px;
+    }
+
+    .menu-product-image,
+    .menu-product-placeholder {
+        width: 72px;
+        height: 80px;
+        border-radius: 12px;
+    }
+
+    .menu-product-name {
+        font-size: 13px;
+    }
+
+    .menu-product-description {
+        font-size: 10px;
+    }
+
+    .menu-product-price {
+        font-size: 12px;
+    }
+
+    .order-title {
+        font-size: 11px;
+    }
+
+    .order-button {
+        padding: 12px 18px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .main-category,
+    .subcategory,
+    .menu-add-btn,
+    .order-button {
+        transition: none;
+    }
+
+    .menu-add-btn:active {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   FULL PAGE - FULL WIDTH DESIGN
+========================================== */
+
+html {
+    min-height: 100%;
+}
+
+body.menu-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER FULL WIDTH */
+
+.menu-header {
+    width: 100%;
+    padding: 24px 35px 0;
+}
+
+.menu-header-inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.menu-brand h4 {
+    font-size: 26px;
+}
+
+/* SEARCH FULL WIDTH */
+
+.menu-search {
+    width: 100%;
+}
+
+/* KATEGORI UTAMA */
+
+.main-categories {
+    width: 100%;
+    gap: 12px;
+}
+
+.main-category {
+    padding: 18px 10px;
+    font-size: 15px;
+}
+
+/* LAYOUT FULL PAGE */
+
+.menu-layout {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding-bottom: calc(
+        110px + env(safe-area-inset-bottom, 0px)
+    );
+}
+
+/* SIDEBAR FULL HEIGHT */
+
+.menu-sidebar {
+    width: 185px;
+    flex-shrink: 0;
+    padding: 24px 15px;
+    border-radius: 0;
+    background: #F8F1E9;
+    border-right: 1px solid #E8D8CA;
+}
+
+.subcategory {
+    padding: 22px 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.subcategory i {
+    font-size: 32px;
+}
+
+/* AREA PRODUK */
+
+.menu-content {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 30px 40px;
+    background: #FFFCF8;
+}
+
+.menu-section-title {
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+/* PRODUCT LIST */
+
+.menu-product {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 25px 0;
+    gap: 25px;
+}
+
+.menu-product-image,
+.menu-product-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 22px;
+}
+
+.menu-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.menu-product-name {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.menu-product-description {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.menu-product-price {
+    font-size: 22px;
+}
+
+.menu-product-action {
+    margin-top: 20px;
+}
+
+/* TOMBOL TAMBAH PRODUK */
+
+.menu-quantity {
+    width: 60px;
+    height: 46px;
+}
+
+.menu-add-btn {
+    width: 46px;
+    height: 46px;
+}
+
+/* FOOTER FULL WIDTH */
+
+.order-bar {
+    width: 100%;
+    padding: 16px 35px;
+    padding-bottom: calc(
+        16px + env(safe-area-inset-bottom, 0px)
+    );
+}
+
+.order-bar-inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.order-button {
+    min-width: 180px;
+    padding: 15px 35px;
+}
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+    .menu-header {
+        padding: 20px 22px 0;
+    }
+
+    .menu-sidebar {
+        width: 135px;
+        padding: 18px 10px;
+    }
+
+    .menu-content {
+        padding: 24px;
+    }
+
+    .menu-product-image,
+    .menu-product-placeholder {
+        width: 130px;
+        height: 130px;
+    }
+
+    .menu-product-name {
+        font-size: 17px;
+    }
+
+    .menu-product-price {
+        font-size: 18px;
+    }
+
+    .order-bar {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE HP
+========================================== */
+
+@media (max-width: 768px) {
+
+    .menu-header {
+        padding: 15px 15px 0;
+    }
+
+    .menu-brand h4 {
+        font-size: 20px;
+    }
+
+    .main-categories {
+        gap: 4px;
+    }
+
+    .main-category {
+        font-size: 12px;
+        padding: 14px 3px;
+    }
+
+    .menu-sidebar {
+        width: 85px;
+        padding: 12px 5px;
+    }
+
+    .subcategory {
+        padding: 16px 3px;
+        font-size: 11px;
+    }
+
+    .subcategory i {
+        font-size: 25px;
+    }
+
+    .menu-content {
+        padding: 18px 12px;
+    }
+
+    .menu-section-title {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .menu-product {
+        gap: 12px;
+        padding: 20px 0;
+    }
+
+    .menu-product-image,
+    .menu-product-placeholder {
+        width: 95px;
+        height: 95px;
+        border-radius: 15px;
+    }
+
+    .menu-product-name {
+        font-size: 14px;
+    }
+
+    .menu-product-description {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .menu-product-price {
+        font-size: 14px;
+    }
+
+    .menu-product-action {
+        margin-top: 12px;
+    }
+
+    .menu-quantity {
+        width: 44px;
+        height: 42px;
+    }
+
+    .menu-add-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .order-bar {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .order-button {
+        min-width: auto;
+        padding: 13px 25px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE HP KECIL
+========================================== */
+
+@media (max-width: 380px) {
+
+    .menu-sidebar {
+        width: 68px;
+    }
+
+    .subcategory {
+        font-size: 10px;
+    }
+
+    .menu-content {
+        padding: 15px 8px;
+    }
+
+    .menu-product {
+        gap: 8px;
+    }
+
+    .menu-product-image,
+    .menu-product-placeholder {
+        width: 72px;
+        height: 80px;
+        border-radius: 12px;
+    }
+
+    .menu-product-name {
+        font-size: 13px;
+    }
+
+    .menu-product-description {
+        font-size: 10px;
+    }
+
+    .menu-product-price {
+        font-size: 12px;
+    }
+
+    .order-button {
+        padding: 12px 18px;
+    }
+}

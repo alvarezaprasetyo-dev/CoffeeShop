@@ -11,8 +11,8 @@ class HistoriPenjualanSeeder extends Seeder
     public function run(): void
     {
         // Mengambil data produk dan meja
-        $produks = DB::table('produks')->get();
-        $mejas = DB::table('mejas')->get();
+        $produks = DB::table('produks')->get()->values();
+        $mejas = DB::table('mejas')->get()->values();
 
         // Memastikan produk dan meja tersedia
         if ($produks->isEmpty() || $mejas->isEmpty()) {
@@ -33,6 +33,12 @@ class HistoriPenjualanSeeder extends Seeder
 
         $jumlahTransaksi = 0;
         $jumlahDilewati = 0;
+
+        $jumlahProdukTersedia = $produks->count();
+        $jumlahMejaTersedia = $mejas->count();
+        $jumlahPelanggan = count($pelanggans);
+
+        $maksJenisProduk = min(3, $jumlahProdukTersedia);
 
         // Perulangan bulan Juni sampai November 2026
         for ($bulan = 6; $bulan <= 11; $bulan++) {
@@ -57,13 +63,17 @@ class HistoriPenjualanSeeder extends Seeder
                     continue;
                 }
 
-                // Membuat tanggal transaksi historis
+                // Menentukan tanggal dan waktu secara tetap
+                $hari = (($bulan * 7 + $i * 2) % 25) + 1;
+                $jam = 9 + (($bulan + $i) % 12);
+                $menit = ($bulan * 13 + $i * 7) % 60;
+
                 $tanggal = Carbon::create(
                     2026,
                     $bulan,
-                    rand(1, 25),
-                    rand(9, 20),
-                    rand(0, 59),
+                    $hari,
+                    $jam,
+                    $menit,
                     0
                 );
 
@@ -73,28 +83,49 @@ class HistoriPenjualanSeeder extends Seeder
                     $pelanggans,
                     $tanggal,
                     $kodePesanan,
+                    $bulan,
+                    $i,
+                    $jumlahProdukTersedia,
+                    $jumlahMejaTersedia,
+                    $jumlahPelanggan,
+                    $maksJenisProduk,
                     &$jumlahTransaksi
                 ) {
 
-                    // Memilih meja secara acak
-                    $meja = $mejas->random();
+                    // Memilih meja berdasarkan pola tetap
+                    $indeksMeja = ($bulan + $i) % $jumlahMejaTersedia;
+                    $meja = $mejas->get($indeksMeja);
 
-                    // Memilih pelanggan secara acak
-                    $namaPelanggan =
-                        $pelanggans[array_rand($pelanggans)];
-
-                    // Memilih 1 sampai 3 jenis produk
-                    $produkTerpilih = $produks->random(
-                        rand(1, min(3, $produks->count()))
+                    // Memilih pelanggan berdasarkan pola tetap
+                    $indeksPelanggan = (
+                        ($bulan * 10 + $i) % $jumlahPelanggan
                     );
+
+                    $namaPelanggan = $pelanggans[$indeksPelanggan];
+
+                    // Menentukan jumlah jenis produk (1 sampai 3)
+                    $jumlahJenisProduk = (
+                        ($bulan + $i) % $maksJenisProduk
+                    ) + 1;
 
                     $total = 0;
                     $details = [];
 
-                    // Menghitung detail pesanan
-                    foreach ($produkTerpilih as $produk) {
+                    // Memilih produk berdasarkan indeks tetap
+                    for ($j = 0; $j < $jumlahJenisProduk; $j++) {
 
-                        $jumlah = rand(1, 4);
+                        $indeksProduk = (
+                            ($bulan * 10 + $i - 1 + $j)
+                            % $jumlahProdukTersedia
+                        );
+
+                        $produk = $produks->get($indeksProduk);
+
+                        // Menentukan jumlah pembelian (1 sampai 4)
+                        $jumlah = (
+                            ($bulan + $i + $j) % 4
+                        ) + 1;
+
                         $harga = $produk->harga;
                         $subtotal = $harga * $jumlah;
 
@@ -116,10 +147,7 @@ class HistoriPenjualanSeeder extends Seeder
                             'kode_pesanan' => $kodePesanan,
                             'meja_id' => $meja->id,
                             'nama_pelanggan' => $namaPelanggan,
-
-                            // Kolom tanggal yang sebelumnya belum diisi
                             'tanggal' => $tanggal,
-
                             'total' => $total,
                             'status' => 'selesai',
                             'created_at' => $tanggal,

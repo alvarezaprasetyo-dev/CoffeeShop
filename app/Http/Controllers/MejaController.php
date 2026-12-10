@@ -205,4 +205,4 @@ class MejaController extends Controller
             'urlPelanggan'
         ));
     }
-}   
+}

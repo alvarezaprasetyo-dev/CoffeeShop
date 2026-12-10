@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Foundation\Application;
@@ -16,18 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
 
     ->withMiddleware(function (Middleware $middleware): void {
 
-        // Middleware untuk hak akses Admin, Kasir, dan Manajer
+        // Middleware hak akses pengguna
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
 
-        $middleware->validateCsrfTokens(except: [
-    'pembayaran/notifikasi',
-]);
-
-        // Pengecualian CSRF untuk notifikasi Midtrans
+        // Pengecualian CSRF untuk notifikasi pembayaran
         $middleware->preventRequestForgery(except: [
             'midtrans/notification',
+            'pembayaran/notifikasi',
         ]);
 
     })

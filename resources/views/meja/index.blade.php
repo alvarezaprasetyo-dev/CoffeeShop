@@ -32,7 +32,7 @@
                     <td class="text-center">
                          {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::size(120)
                             ->generate(
-                                'https://existence-gst-sum-chips.trycloudflare.com/meja/'
+                                'https://week-politics-roy-mistress.trycloudflare.com/meja/'
                                 . $meja->kode_qr
                             ) !!}
 
@@ -40,7 +40,7 @@
                             {{ $meja->kode_qr }}
                         </div>
 
-                        <a href="{{ 'https://existence-gst-sum-chips.trycloudflare.com/meja/' . $meja->kode_qr }}"
+                        <a href="{{ 'https://week-politics-roy-mistress.trycloudflare.com/meja/' . $meja->kode_qr }}"
                         target="_blank"
                         class="btn btn-sm btn-primary mt-2">
                             Buka Menu Pelanggan
